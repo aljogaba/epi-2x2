@@ -1,3 +1,8 @@
+## 2026-12-03 — Adecuación documental de derechos
+- LICENSE autoriza explícitamente el uso gratuito de la aplicación pública con reconocimiento/cita; conserva derechos sobre código original y respeta métodos y componentes de terceros.
+- README documenta cita y ruta futura INDAUTOR/DOI, sin trámites ejecutados ni cambio de versión funcional.
+- Sin modificaciones de fórmulas, datos, interfaz ni código ejecutable.
+
 ## v0.4.3
 - Reacomodo del módulo 01: campos a la izquierda y tabla 2×2 a la derecha para ahorrar espacio vertical.
 - Módulo 02 colocado debajo del módulo 01 para una lectura más limpia.

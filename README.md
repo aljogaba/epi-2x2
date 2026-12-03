@@ -48,3 +48,13 @@ La lógica inicial proviene de una calculadora en Excel desarrollada para análi
 
 **Laboratorio de Sistemas Porcícolas**  
 Modelos, calculadoras y herramientas técnico-científicas para porcicultura, epidemiología y toma de decisiones.
+
+## Uso, cita y derechos
+
+La aplicación pública es de uso gratuito, con reconocimiento científico de la herramienta y su autor cuando se utilicen sus resultados en publicaciones, informes y materiales técnicos. El código fuente y las aportaciones originales permanecen propietarios; no se concede una licencia de código abierto. Consultar [LICENSE](LICENSE) y [CITATION.cff](CITATION.cff). Los métodos epidemiológicos generales y las dependencias de terceros conservan su régimen propio.
+
+Cita sugerida: Galindo-Barboza, A. J. (2026). *Epi 2×2: Calculadora epidemiológica para tablas de contingencia* (v0.4.3-dev). Laboratorio de Sistemas Porcícolas. https://aljogaba.github.io/epi-2x2/
+
+## Protección y citación científica
+
+Ruta documental prevista: registro del programa de cómputo ante INDAUTOR, publicación de una versión identificable y obtención de DOI de software, con metadatos de autoría y cita actualizados. No se ha solicitado registro ni asignado DOI. Revisar condiciones del depósito y derechos de terceros antes de archivar una versión; no publicar el Excel fuente privado ni datos de usuarios. El DOI no sustituye al registro de derechos de autor.
