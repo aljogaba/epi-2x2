@@ -1,3 +1,8 @@
+# Changelog
+
+## 2026-12-03 — Adecuación documental PA-04
+- Expediente, arquitectura y guía ampliada; fórmulas y referencias de IC revisadas documentalmente. Sin cambio de cálculos, licencia, versión ni pruebas ejecutadas de la aplicación.
+
 ## 2026-12-03 — Adecuación documental de derechos
 - LICENSE autoriza explícitamente el uso gratuito de la aplicación pública con reconocimiento/cita; conserva derechos sobre código original y respeta métodos y componentes de terceros.
 - README documenta cita y ruta futura INDAUTOR/DOI, sin trámites ejecutados ni cambio de versión funcional.
@@ -9,7 +14,6 @@
 - Eliminación de scroll interno en el contenido principal y ampliación visual del bloque de fórmulas.
 - Ajustes finos de tamaño de fuente, tarjetas y etiquetas para mejorar legibilidad.
 
-# Changelog
 
 Todos los cambios importantes de Epi 2×2 serán documentados en este archivo.
 
