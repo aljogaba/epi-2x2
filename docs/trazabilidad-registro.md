@@ -21,3 +21,5 @@ El DOI identifica una versión; no sustituye registro jurídico. No hay trámite
 
 ## Control
 2026-12-03: expediente creado y documentación revisada; sin modificación funcional ni ejecución de pruebas del software. Resultados de cálculo de referencia recalculados por fórmula en validation.md; no equivalen a ejecución de la aplicación.
+
+2026-12-03: revisión de avisos de uso público en la interfaz y reportes existentes; textos alineados con LICENSE, sin modificar algoritmos. Comprobación de despliegue y recorrido en navegador pendiente.

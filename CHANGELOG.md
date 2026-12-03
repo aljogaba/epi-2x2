@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03 — Coherencia de avisos públicos PA-04
+- Aviso visible de licencia y, cuando corresponde, reporte HTML alineados con LICENSE y cita. Sin cambios de cálculos ni versión funcional.
+
 ## 2026-12-03 — Adecuación documental PA-04
 - Expediente, arquitectura y guía ampliada; fórmulas y referencias de IC revisadas documentalmente. Sin cambio de cálculos, licencia, versión ni pruebas ejecutadas de la aplicación.
 
