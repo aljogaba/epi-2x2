@@ -4,18 +4,18 @@ Tabla base:
 
 | | Evento sí | Evento no |
 |---|---:|---:|
-| Factor sí | a | b |
-| Factor no | c | d |
+| Categoría superior | a | b |
+| Categoría inferior | c | d |
 
 ## Riesgos
 
-Riesgo en expuestos:
+Riesgo en categoría superior:
 
 ```text
 Re = a / (a + b)
 ```
 
-Riesgo en no expuestos:
+Riesgo en categoría inferior:
 
 ```text
 Ru = c / (c + d)
@@ -72,7 +72,7 @@ IC 99 %: z = 2.5758293035
 
 ## Corrección por cero
 
-Cuando alguna celda es cero, la herramienta puede aplicar corrección de 0.5 a las cuatro celdas para evitar división entre cero en OR/RR e intervalos.
+Cuando alguna celda es cero y se activa la corrección, el núcleo suma 0.5 a las cuatro celdas antes de calcular riesgos, RR, OR, RA e intervalos cuando son calculables. Pearson utiliza la tabla original. La corrección cambia también las proporciones y RA; documentar su uso y no confundir valores ajustados con conteos observados.
 
 
 ## Chi cuadrada de Pearson para tabla 2 × 2

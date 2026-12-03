@@ -36,3 +36,12 @@ Si RR y OR son mayores que 1, la categoría superior se comporta como posible fa
 ## Recomendación
 
 No cambie la posición de los datos para forzar una interpretación. Revise la forma en que nombra la categoría superior e inferior.
+
+## Procedimiento y salidas (v0.4.3-dev)
+1. Defina evento, variable y categorías superior/inferior; introduzca cuatro conteos enteros no negativos de unidades comparables. Revise denominadores y diseño.
+2. Seleccione la opción de corrección por cero cuando sea metodológicamente pertinente; con ceros y corrección activa se suma 0.5 a todas las celdas para riesgos y medidas derivadas, no para Pearson.
+3. Lea RR, OR, RA e intervalos 95/99 %; RA es diferencia absoluta, en puntos porcentuales si se expresa como porcentaje. RR/OR iguales a 1 no indican diferencia relativa; un IC que contiene 1 no establece asociación concluyente. Un IC no calculable no es evidencia de significación.
+4. Revise chi cuadrada, p y esperadas; con esperadas pequeñas valore Fisher mediante herramienta adecuada. No interpretar OR como RR; el diseño (por ejemplo casos y controles) condiciona medidas interpretables.
+5. Consulte forest plot, mapa de frecuencias y barras de riesgo; revise codificación y advertencias. Abra o descargue reporte HTML y conserve versión, entradas y opciones. No introducir información sensible en etiquetas; la exportación puede contener datos y queda bajo custodia del usuario.
+
+Ejemplos son ilustrativos; no inferir causalidad ni usar estimaciones simples como ajuste de confusión o de dependencia entre observaciones. Consulte [fórmulas](formulas.md), [arquitectura](arquitectura.md) y [validación](validation.md).

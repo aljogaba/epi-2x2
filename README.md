@@ -58,3 +58,10 @@ Cita sugerida: Galindo-Barboza, A. J. (2026). *Epi 2×2: Calculadora epidemioló
 ## Protección y citación científica
 
 Ruta documental prevista: registro del programa de cómputo ante INDAUTOR, publicación de una versión identificable y obtención de DOI de software, con metadatos de autoría y cita actualizados. No se ha solicitado registro ni asignado DOI. Revisar condiciones del depósito y derechos de terceros antes de archivar una versión; no publicar el Excel fuente privado ni datos de usuarios. El DOI no sustituye al registro de derechos de autor.
+
+## Expediente y documentación técnica
+- [Guía de uso](docs/user-guide.md)
+- [Fórmulas](docs/formulas.md)
+- [Arquitectura](docs/arquitectura.md)
+- [Validación](docs/validation.md)
+- [Trazabilidad y preparación para registro](docs/trazabilidad-registro.md)

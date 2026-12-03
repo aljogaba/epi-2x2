@@ -14,10 +14,10 @@ Resultados esperados aproximados:
 - RR = 0.3333
 - OR = 0.0476
 - RA = -0.6000
-- IC 95 % RR = 0.2118 – 0.5247
-- IC 99 % RR = 0.1835 – 0.6056
+- IC 95 % RR = 0.2161 – 0.5141
+- IC 99 % RR = 0.1886 – 0.5891
 - IC 95 % OR = 0.0158 – 0.1437
-- IC 99 % OR = 0.0111 – 0.2038
+- IC 99 % OR = 0.0112 – 0.2033
 
 ## Validación de codificación
 
@@ -42,4 +42,7 @@ Para tablas con conteos suficientes, se reporta:
 - Frecuencias esperadas bajo independencia.
 - Advertencia si alguna esperada es menor de 5.
 
-La corrección de 0.5 para celdas con cero se mantiene restringida a RR/OR e intervalos. La prueba de chi cuadrada usa conteos observados.
+La corrección de 0.5 se aplica también a riesgos y RA derivados de la tabla corregida, según el núcleo actual. La prueba de chi cuadrada usa conteos observados.
+
+## Revisión documental 2026-12-03
+Se recalcularon las referencias de IC del ejemplo Excel con las fórmulas log-Wald documentadas (no ejecución de la aplicación). Los valores anteriores se ajustan para coherencia con la fórmula, sin modificar el núcleo. Verificar mediante pruebas independientes antes de congelar. Añadir casos: tabla simétrica (RR=OR=1, RA=0), cero con/sin corrección, margen nulo para Pearson, IC no calculable, etiquetas y reporte. Estado: pruebas nuevas pendientes; revisar interpretación automática cuando el IC no sea finito y escape de etiquetas en HTML.
