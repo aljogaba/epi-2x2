@@ -23,3 +23,5 @@ El DOI identifica una versión; no sustituye registro jurídico. No hay trámite
 2026-12-03: expediente creado y documentación revisada; sin modificación funcional ni ejecución de pruebas del software. Resultados de cálculo de referencia recalculados por fórmula en validation.md; no equivalen a ejecución de la aplicación.
 
 2026-12-03: revisión de avisos de uso público en la interfaz y reportes existentes; textos alineados con LICENSE, sin modificar algoritmos. Comprobación de despliegue y recorrido en navegador pendiente.
+
+2026-12-03: licencia integrada en la aplicación; componente común tool-shell reutilizado del commit SIPRO-Porcino 9054cbe67131003644a907a15dd8a57d244a527e (misma autoría, reutilización propia autorizada), fuente única LICENSE, reporte enlazado a la aplicación. Sin cambios de condiciones, créditos o cálculos ni dependencia de ejecución entre repositorios. Verificar navegador, teclado, móvil, enlace de reporte y publicación.
