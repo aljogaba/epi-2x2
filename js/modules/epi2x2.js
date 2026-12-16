@@ -139,7 +139,7 @@ const Epi2x2 = (() => {
     const total = row1 + row2;
     const denominator = row1 * row2 * col1 * col2;
 
-    if (total <= 0 || denominator === 0) {
+    if (!Number.isFinite(total) || !Number.isFinite(denominator) || total <= 0 || denominator === 0) {
       return {
         value: NaN,
         pValue: NaN,

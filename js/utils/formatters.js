@@ -31,5 +31,11 @@ const EpiFormatters = (() => {
     return number(value, 4);
   }
 
-  return { number, count, percent, interval, pValue };
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  return { number, count, percent, interval, pValue, escapeHtml };
 })();

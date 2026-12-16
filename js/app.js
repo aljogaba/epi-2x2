@@ -1,13 +1,20 @@
 const ids = ["a", "b", "c", "d", "variableName", "upperCategory", "lowerCategory", "eventName", "useCorrection"];
 let captureMode = "basic";
 
+// Lee la tabla y reporta problemas de captura en lugar de convertirlos en 0.
 function readTable() {
-  return {
-    a: EpiValidators.readCell("a"),
-    b: EpiValidators.readCell("b"),
-    c: EpiValidators.readCell("c"),
-    d: EpiValidators.readCell("d")
-  };
+  const table = {};
+  const errors = [];
+  let blanks = 0;
+  for (const key of ["a", "b", "c", "d"]) {
+    const cell = EpiValidators.readCell(key);
+    table[key] = cell.value;
+    if (cell.status === "blank") blanks += 1;
+    else if (cell.status === "invalid") errors.push(`Celda ${key}: capture un número entero mayor o igual a 0.`);
+  }
+  const isBlank = blanks === 4;
+  if (!isBlank && blanks > 0) errors.push(`Faltan ${blanks} celda(s) por capturar.`);
+  return { table, errors, isBlank, isValid: !isBlank && errors.length === 0 };
 }
 
 function getLabels() {
@@ -16,6 +23,18 @@ function getLabels() {
   const upperCategory = document.getElementById("upperCategory").value.trim() || `${variableName}: sí`;
   const lowerCategory = document.getElementById("lowerCategory").value.trim() || `${variableName}: no`;
   return { eventName, variableName, upperCategory, lowerCategory };
+}
+
+// Etiquetas escapadas para insertarlas con innerHTML (evita inyección de HTML).
+function getSafeLabels() {
+  const raw = getLabels();
+  const esc = EpiFormatters.escapeHtml;
+  return {
+    eventName: esc(raw.eventName),
+    variableName: esc(raw.variableName),
+    upperCategory: esc(raw.upperCategory),
+    lowerCategory: esc(raw.lowerCategory)
+  };
 }
 
 function setTable(values) {
@@ -35,24 +54,26 @@ function setLabels(values) {
 
 function updateLabels() {
   const labels = getLabels();
+  const safe = getSafeLabels();
   document.querySelector(".factor-yes").textContent = labels.upperCategory;
   document.querySelector(".factor-no").textContent = labels.lowerCategory;
   document.querySelector(".event-yes").textContent = `${labels.eventName}: sí`;
   document.querySelector(".event-no").textContent = `${labels.eventName}: no`;
   document.getElementById("codingSummary").innerHTML = `
-    <strong>${labels.variableName}</strong>: se compara <strong>“${labels.upperCategory}”</strong> contra <strong>“${labels.lowerCategory}”</strong> para el evento <strong>“${labels.eventName}”</strong>. La fila superior siempre corresponde a las celdas <strong>a</strong> y <strong>b</strong>.
+    <strong>${safe.variableName}</strong>: se compara <strong>“${safe.upperCategory}”</strong> contra <strong>“${safe.lowerCategory}”</strong> para el evento <strong>“${safe.eventName}”</strong>. La fila superior siempre corresponde a las celdas <strong>a</strong> y <strong>b</strong>.
   `;
 }
 
 function update() {
   updateLabels();
 
-  const table = readTable();
+  const input = readTable();
+  const table = input.table;
   const useCorrection = document.getElementById("useCorrection").checked;
-  const labels = getLabels();
+  const labels = getSafeLabels();
   const result = Epi2x2.calculate(table, { useCorrection });
 
-  renderWarnings(table, result, useCorrection);
+  renderWarnings(table, result, useCorrection, input);
   renderResults(result);
   renderChiSquare(result);
   renderVisualization(result, labels);
@@ -60,15 +81,21 @@ function update() {
   updateReportPreview(result, labels);
 }
 
-function renderWarnings(table, result, useCorrection) {
+function renderWarnings(table, result, useCorrection, input) {
   const warning = document.getElementById("warningBox");
   const messages = [];
 
-  if (EpiValidators.hasEmptyRows(table)) {
+  if (input.isBlank) {
+    messages.push("Capture los cuatro conteos de la tabla para ver los resultados.");
+  } else if (!input.isValid) {
+    messages.push(...input.errors);
+  }
+
+  if (input.isValid && EpiValidators.hasEmptyRows(table)) {
     messages.push("Alguna fila tiene total cero; revise la captura antes de interpretar el resultado.");
   }
 
-  if (EpiValidators.hasZeroCell(table)) {
+  if (input.isValid && EpiValidators.hasZeroCell(table)) {
     if (useCorrection && result.corrected) {
       messages.push("Se detectó al menos una celda con cero. Se aplicó corrección de 0.5 para estimar OR/RR e intervalos.");
     } else {
@@ -100,7 +127,7 @@ function renderResults(result) {
 
   document.getElementById("rrInterpretation").textContent = magnitudeText(result.rr);
   document.getElementById("orInterpretation").textContent = magnitudeText(result.or);
-  document.getElementById("raInterpretation").textContent = result.ra > 0 ? "Mayor riesgo absoluto" : result.ra < 0 ? "Menor riesgo absoluto" : "Sin diferencia";
+  document.getElementById("raInterpretation").textContent = !Number.isFinite(result.ra) ? "No calculable" : result.ra > 0 ? "Mayor riesgo absoluto" : result.ra < 0 ? "Menor riesgo absoluto" : "Sin diferencia";
 }
 
 
@@ -122,7 +149,7 @@ function renderChiSquare(result) {
 
   if (!chi.valid) {
     document.getElementById("chiDecision").textContent = "No calculable";
-    document.getElementById("chiDecisionNote").textContent = "Revise filas y columnas con total cero.";
+    document.getElementById("chiDecisionNote").textContent = "Revise la captura o filas y columnas con total cero.";
     decisionCard.classList.add("warning");
   } else if (chi.significant05) {
     document.getElementById("chiDecision").textContent = "Asociación significativa";
@@ -160,6 +187,10 @@ function magnitudeText(value) {
 
 function renderInterpretation(result, labels) {
   const box = document.getElementById("interpretationText");
+  if (!Number.isFinite(result.rr) && !Number.isFinite(result.or)) {
+    box.innerHTML = `<p class="muted">No hay estimaciones calculables con la captura actual. Revise los conteos o active la corrección de 0.5 si hay celdas con cero.</p>`;
+    return;
+  }
   const direction = result.interpretation.direction;
   const f = EpiFormatters;
   const rr = f.number(result.rr, 4);
@@ -362,7 +393,7 @@ function renderHeatmap(result, labels) {
   const container = document.getElementById("heatmap2x2");
   if (!container) return;
   const t = result.rawTable;
-  const max = Math.max(t.a, t.b, t.c, t.d, 1);
+  const max = Math.max(...[t.a, t.b, t.c, t.d].filter(Number.isFinite), 1);
   const cells = [
     { key: "a", value: t.a, label: `${labels.upperCategory} / ${labels.eventName}: sí` },
     { key: "b", value: t.b, label: `${labels.upperCategory} / ${labels.eventName}: no` },
@@ -370,7 +401,7 @@ function renderHeatmap(result, labels) {
     { key: "d", value: t.d, label: `${labels.lowerCategory} / ${labels.eventName}: no` }
   ];
   container.innerHTML = cells.map((cell) => {
-    const alpha = 0.10 + (cell.value / max) * 0.55;
+    const alpha = 0.10 + ((Number.isFinite(cell.value) ? cell.value : 0) / max) * 0.55;
     return `<div class="heat-cell" style="--alpha:${alpha.toFixed(3)}"><span>Celda ${cell.key}</span><strong>${EpiFormatters.count(cell.value)}</strong><small>${cell.label}</small></div>`;
   }).join("");
 }
@@ -391,6 +422,10 @@ function renderRiskBars(result, labels) {
 function updateReportPreview(result, labels) {
   const preview = document.getElementById("reportPreview");
   if (!preview) return;
+  if (!Number.isFinite(result.rr) && !Number.isFinite(result.or)) {
+    preview.innerHTML = `<strong>Reporte no disponible</strong><span>Capture una tabla 2×2 válida para generar el reporte.</span>`;
+    return;
+  }
   const decision = result.chiSquare.valid
     ? (result.chiSquare.significant05 ? "asociación significativa" : "asociación no significativa")
     : "asociación no calculable";
@@ -458,15 +493,17 @@ function bindEvents() {
   });
 
   document.getElementById("clearTable").addEventListener("click", () => {
-    setTable({ a: 0, b: 0, c: 0, d: 0 });
+    setTable({ a: "", b: "", c: "", d: "" });
   });
 
   const openReport = document.getElementById("openReport");
   const downloadReport = document.getElementById("downloadReport");
   if (openReport) {
     openReport.addEventListener("click", () => {
-      const result = Epi2x2.calculate(readTable(), { useCorrection: document.getElementById("useCorrection").checked });
-      const html = buildReportHtml(result, getLabels());
+      const input = readTable();
+      if (!input.isValid) { update(); return; }
+      const result = Epi2x2.calculate(input.table, { useCorrection: document.getElementById("useCorrection").checked });
+      const html = buildReportHtml(result, getSafeLabels());
       const reportWindow = window.open("", "_blank");
       if (reportWindow) {
         reportWindow.document.open();
@@ -477,8 +514,10 @@ function bindEvents() {
   }
   if (downloadReport) {
     downloadReport.addEventListener("click", () => {
-      const result = Epi2x2.calculate(readTable(), { useCorrection: document.getElementById("useCorrection").checked });
-      const html = buildReportHtml(result, getLabels());
+      const input = readTable();
+      if (!input.isValid) { update(); return; }
+      const result = Epi2x2.calculate(input.table, { useCorrection: document.getElementById("useCorrection").checked });
+      const html = buildReportHtml(result, getSafeLabels());
       const blob = new Blob([html], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");

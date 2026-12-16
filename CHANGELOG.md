@@ -25,6 +25,17 @@ Todos los cambios importantes de Epi 2×2 serán documentados en este archivo.
 
 ## [0.4.3-dev] - En desarrollo
 
+### Seguridad
+- Las etiquetas capturadas por el usuario se escapan antes de insertarse con `innerHTML` y en el reporte HTML.
+
+### Corregido
+- Rutas de iconos relativas (antes `/favicon.png` apuntaba a la raíz del dominio) y favicon optimizado.
+- La captura ya no convierte en silencio valores vacíos, negativos o decimales en 0; se muestran avisos y "Limpiar" deja la tabla vacía.
+
+### Agregado
+- Metadatos SEO: canonical, Open Graph, Twitter Card, JSON-LD, `sitemap.xml` e imagen para compartir.
+- Pruebas automáticas (`node --test`, carpeta `tests/`) y flujo de GitHub Actions; `.nojekyll`.
+
 ### Cambiado
 
 - Mejora la notación científica de las fórmulas principales.

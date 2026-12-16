@@ -1,9 +1,14 @@
 const EpiValidators = (() => {
+  // Devuelve { value, status } con status: "ok" | "blank" | "invalid".
+  // Solo se aceptan enteros >= 0; nada se convierte en silencio a 0.
   function readCell(id) {
-    const el = document.getElementById(id);
-    const value = Number(el.value);
-    if (!Number.isFinite(value) || value < 0) return 0;
-    return value;
+    const raw = document.getElementById(id).value.trim();
+    if (raw === "") return { value: NaN, status: "blank" };
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value < 0 || !Number.isInteger(value)) {
+      return { value: NaN, status: "invalid" };
+    }
+    return { value, status: "ok" };
   }
 
   function hasZeroCell(table) {
